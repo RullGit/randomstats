@@ -190,16 +190,9 @@
       };
     }
 
-    // ── Extract seed string from URL path after "index.html" ─────────────────
+    // ── Extract seed string from URL hash (e.g. index.html#test → "test") ────
     function getSeedString() {
-      const path = window.location.pathname;
-      const marker = 'index.html';
-      const idx = path.indexOf(marker);
-      if (idx !== -1) {
-        return path.slice(idx + marker.length).replace(/^\//, '');
-      }
-      // Fallback: use everything after the last slash
-      return path.replace(/.*\//, '');
+      return window.location.hash.replace(/^#/, '');
     }
 
     function shuffle(arr, rng) {
